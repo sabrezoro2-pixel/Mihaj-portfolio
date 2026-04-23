@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crée des Fruits qui Parlent — Formation IA</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F7F4EF;
+    --bg2: #EEEAE2;
+    --dark: #1A1612;
+    --orange: #E8541A;
+    --gold: #C9922A;
+    --text: #2A2420;
+    --muted: #7A6E66;
+    --card: #FFFFFF;
+    --green: #1E7A4A;
+    --border: rgba(26,22,18,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  .container {
+    max-width: 660px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* TOP BAR */
+  .topbar {
+    background: var(--dark);
+    color: #fff;
+    text-align: center;
+    padding: 12px 20px;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+  .topbar span { color: var(--gold); font-weight: 600; }
+
+  /* HERO */
+  .hero {
+    padding: 80px 0 70px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(232,84,26,0.08), transparent 70%);
+    pointer-events: none;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.1s forwards;
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 24px; height: 2px;
+    background: var(--orange);
+    border-radius: 2px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 8vw, 62px);
+    font-weight: 900;
+    line-height: 1.08;
+    color: var(--dark);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.2s forwards;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--orange);
+  }
+
+  .hero-lead {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 480px;
+    margin-bottom: 40px;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.3s forwards;
+  }
+
+  .hero-lead strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .hero-cta {
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.4s forwards;
+  }
+
+  /* DIVIDER */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 60px 0;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* SECTIONS */
+  section { padding: 64px 0; }
+
+  .section-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--dark);
+    margin-bottom: 12px;
+  }
+
+  .lead {
+    color: var(--muted);
+    font-size: 16px;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  /* PAIN */
+  .pain { background: var(--dark); color: #F0EDE8; }
+  .pain .section-tag { color: #C9922A; }
+  .pain h2 { color: #F0EDE8; }
+  .pain .lead { color: rgba(240,237,232,0.6); }
+
+  .pain-items {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .pain-item {
+    display: flex;
+    gap: 20px;
+    padding: 22px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    align-items: flex-start;
+  }
+
+  .pain-item:last-child { border-bottom: none; }
+
+  .pain-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    color: rgba(201,146,42,0.5);
+    font-weight: 400;
+    min-width: 28px;
+    padding-top: 3px;
+  }
+
+  .pain-item p {
+    font-size: 16px;
+    color: rgba(240,237,232,0.85);
+    line-height: 1.65;
+  }
+
+  /* PIVOT */
+  .pivot {
+    background: var(--orange);
+    padding: 60px 0;
+  }
+
+  .pivot-inner {
+    text-align: center;
+  }
+
+  .pivot-inner p {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.4;
+  }
+
+  .pivot-inner p span {
+    display: block;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 0.85em;
+    opacity: 0.85;
+    margin-top: 12px;
+  }
+
+  /* MODULES */
+  .modules-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .module {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 28px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    transition: box-shadow 0.25s, transform 0.25s;
+    margin-bottom: 12px;
+  }
+
+  .module:hover {
+    box-shadow: 0 8px 32px rgba(26,22,18,0.08);
+    transform: translateY(-2px);
+  }
+
+  .module-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: rgba(232,84,26,0.12);
+    line-height: 1;
+    min-width: 44px;
+  }
+
+  .module h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 6px;
+  }
+
+  .module p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* BONUS */
+  .bonus-section { background: var(--bg2); }
+
+  .bonus-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .bonus-card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 20px 22px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    border: 1px solid var(--border);
+  }
+
+  .bonus-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: rgba(201,146,42,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .bonus-card h5 {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--dark);
+    margin-bottom: 2px;
+  }
+
+  .bonus-card p {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* VIDEOS */
+  .videos-section { background: var(--dark); }
+  .videos-section h2 { color: #F0EDE8; }
+  .videos-section .section-tag { color: var(--gold); }
+  .videos-section .lead { color: rgba(240,237,232,0.55); }
+
+  .video-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .video-wrap {
+    border-radius: 14px;
+    overflow: hidden;
+    aspect-ratio: 9/16;
+    background: #111;
+    position: relative;
+  }
+
+  .video-wrap iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+
+  /* PROOF */
+  .proof-section { background: var(--bg); }
+
+  .proof-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .proof-msg {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 24px 26px;
+    border: 1px solid var(--border);
+    position: relative;
+  }
+
+  .proof-msg::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    color: rgba(232,84,26,0.12);
+    position: absolute;
+    top: 8px; left: 16px;
+    line-height: 1;
+  }
+
+  .proof-msg p {
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.7;
+    padding-top: 8px;
+  }
+
+  .proof-msg .proof-author {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .proof-videos-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .proof-video-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+  }
+
+  .proof-video-wrap {
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 9/16;
+    background: #111;
+  }
+
+  .proof-video-wrap iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+
+  /* FOR WHO */
+  .forwho-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .forwho-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 20px;
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    font-size: 15px;
+    color: var(--text);
+    transition: border-color 0.2s;
+  }
+
+  .forwho-item:hover { border-color: rgba(232,84,26,0.3); }
+
+  .forwho-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--orange);
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+
+  /* ABOUT */
+  .about-section { background: var(--bg2); }
+
+  .about-card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 36px 32px;
+    border: 1px solid var(--border);
+  }
+
+  .about-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 16px;
+  }
+
+  .about-card p {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  /* PRICING */
+  .pricing-section { background: var(--dark); }
+  .pricing-section h2 { color: #F0EDE8; }
+  .pricing-section .section-tag { color: var(--gold); }
+
+  .price-card {
+    background: #222018;
+    border: 1px solid rgba(201,146,42,0.25);
+    border-radius: 24px;
+    padding: 48px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .price-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--orange), var(--gold));
+  }
+
+  .price-badge {
+    display: inline-block;
+    background: rgba(201,146,42,0.15);
+    border: 1px solid rgba(201,146,42,0.3);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 100px;
+    margin-bottom: 32px;
+  }
+
+  .old-price {
+    font-size: 17px;
+    color: rgba(240,237,232,0.35);
+    text-decoration: line-through;
+    margin-bottom: 8px;
+  }
+
+  .new-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 900;
+    color: #F0EDE8;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .new-price sub {
+    font-size: 22px;
+    font-weight: 400;
+    color: rgba(240,237,232,0.5);
+    vertical-align: baseline;
+  }
+
+  .price-note {
+    font-size: 13px;
+    color: rgba(240,237,232,0.45);
+    margin-bottom: 36px;
+  }
+
+  .price-note strong { color: #6EC98A; }
+
+  .cta-btn {
+    display: block;
+    width: 100%;
+    padding: 20px 24px;
+    background: var(--orange);
+    color: #fff;
+    font-family: 'Outfit', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 8px 28px rgba(232,84,26,0.4);
+    margin-bottom: 16px;
+    letter-spacing: 0.3px;
+  }
+
+  .cta-btn:hover {
+    background: #D44A14;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 36px rgba(232,84,26,0.5);
+  }
+
+  .cta-sub {
+    font-size: 13px;
+    color: rgba(240,237,232,0.4);
+  }
+
+  .cta-sub strong { color: #6EC98A; }
+
+  /* GUARANTEE */
+  .guarantee {
+    background: var(--dark);
+    padding: 0 0 72px;
+  }
+
+  .guarantee-box {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    background: rgba(30,122,74,0.1);
+    border: 1px solid rgba(30,122,74,0.25);
+    border-radius: 16px;
+    padding: 28px 26px;
+  }
+
+  .guarantee-icon { font-size: 32px; flex-shrink: 0; }
+
+  .guarantee-box h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #6EC98A;
+    margin-bottom: 6px;
+  }
+
+  .guarantee-box p {
+    font-size: 14px;
+    color: rgba(240,237,232,0.55);
+    line-height: 1.65;
+  }
+
+  /* FINAL */
+  .final { background: var(--bg); text-align: center; padding: 80px 0 100px; }
+
+  .final h2 { margin-bottom: 16px; }
+
+  .final p {
+    color: var(--muted);
+    font-size: 16px;
+    margin-bottom: 36px;
+    font-weight: 300;
+  }
+
+  /* CTA INLINE */
+  .cta-inline {
+    display: inline-block;
+    padding: 18px 36px;
+    background: var(--orange);
+    color: #fff;
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 12px;
+    text-decoration: none;
+    box-shadow: 0 6px 24px rgba(232,84,26,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.3px;
+  }
+
+  .cta-inline:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 32px rgba(232,84,26,0.45);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 480px) {
+    .video-grid { grid-template-columns: 1fr 1fr; }
+    .proof-video-grid { grid-template-columns: 1fr 1fr 1fr; }
+    .new-price { font-size: 56px; }
+    .price-card { padding: 36px 24px; }
+    .module { padding: 22px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  🔥 Offre de lancement — <span>4 000 FCFA</span> au lieu de 15 000 FCFA · Places limitées
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow">Formation IA · Afrique Francophone</div>
+    <h1>Ces vidéos de fruits<br><em>animés</em> que tu vois<br>partout — tu peux<br>les créer toi-même.</h1>
+    <p class="hero-lead">Sur ton téléphone. En partant de zéro.<br><strong>Sans expérience. Sans budget fou.</strong></p>
+    <div class="hero-cta">
+      <a href="https://jclkbkcz.mychariow.shop/prd_nvc7ni/checkout" class="cta-inline">Je veux ma place — 4 000 FCFA →</a>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS TEASER -->
+<section style="background:#0d0c0a; padding: 48px 0 56px;">
+  <div class="container" style="max-width:480px; margin:0 auto; padding:0 20px;">
+    <p style="text-align:center; font-size:12px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#C9922A; margin-bottom:8px;">👀 Regarde ce que tu vas créer</p>
+    <p style="text-align:center; font-size:15px; color:rgba(240,237,232,0.5); font-weight:300; margin-bottom:32px; line-height:1.5;">Des vidéos comme celles-là — faites avec ton téléphone, grâce à l'IA.</p>
+
+    <div style="display:flex; flex-direction:column; gap:16px;">
+
+      <div style="border-radius:16px; overflow:hidden; border:1px solid rgba(201,146,42,0.15); position:relative;">
+        <iframe
+          src="https://www.youtube.com/embed/VcVIa5in7xQ"
+          style="width:100%; aspect-ratio:9/16; border:none; display:block;"
+          allowfullscreen
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+        </iframe>
+      </div>
+
+      <div style="border-radius:16px; overflow:hidden; border:1px solid rgba(201,146,42,0.15);">
+        <iframe
+          src="https://www.youtube.com/embed/G9cS_rYlRFs"
+          style="width:100%; aspect-ratio:9/16; border:none; display:block;"
+          allowfullscreen
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+        </iframe>
+      </div>
+
+      <div style="border-radius:16px; overflow:hidden; border:1px solid rgba(201,146,42,0.15);">
+        <iframe
+          src="https://www.youtube.com/embed/TA1Y8Svi3DY"
+          style="width:100%; aspect-ratio:9/16; border:none; display:block;"
+          allowfullscreen
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+        </iframe>
+      </div>
+
+    </div>
+
+    <div style="text-align:center; margin-top:32px;">
+      <a href="https://jclkbkcz.mychariow.shop/prd_nvc7ni/checkout"
+         style="display:inline-block; background:#E8520A; color:#fff; font-size:14px; font-weight:700; padding:16px 28px; border-radius:100px; text-decoration:none; letter-spacing:0.03em;">
+        Je veux apprendre — 4 000 FCFA →
+      </a>
+      <p style="font-size:11px; color:rgba(240,237,232,0.3); margin-top:12px; font-weight:300;">Places limitées · Offre de lancement</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN -->
+<section class="pain">
+  <div class="container">
+    <div class="section-tag reveal">Ce que tu vis</div>
+    <h2 class="reveal">Le problème,<br>c'est pas ton niveau.</h2>
+    <p class="lead reveal">Tu te reconnais dans l'un de ces points ?</p>
+    <div class="pain-items">
+      <div class="pain-item reveal">
+        <div class="pain-num">01</div>
+        <p>Tu essaies des outils IA mais tu comprends rien — trop compliqué, trop en anglais, zéro résultat concret.</p>
+      </div>
+      <div class="pain-item reveal">
+        <div class="pain-num">02</div>
+        <p>Tu penses que ton téléphone suffit pas. Que c'est réservé à ceux qui ont un PC puissant ou un gros budget.</p>
+      </div>
+      <div class="pain-item reveal">
+        <div class="pain-num">03</div>
+        <p>Tu cherches un moyen de gagner de l'argent en ligne mais tout ce que tu trouves demande des ressources que t'as pas.</p>
+      </div>
+      <div class="pain-item reveal">
+        <div class="pain-num">04</div>
+        <p>Tu regardes des créateurs exploser sur les réseaux avec des contenus incroyables. Et toi, tu es encore spectateur.</p>
+      </div>
+      <div class="pain-item reveal">
+        <div class="pain-num">05</div>
+        <p>T'as essayé. Ça n'a pas marché. Et tu commences à douter que c'est fait pour toi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PIVOT -->
+<div class="pivot">
+  <div class="container">
+    <div class="pivot-inner reveal">
+      <p>
+        Ce n'est pas un manque de talent.<br>
+        C'est que personne ne t'a encore montré<br>
+        comment faire — étape par étape —<br>
+        avec ce que tu as déjà.
+        <span>Cette formation existe pour ça.</span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- MODULES -->
+<section>
+  <div class="container">
+    <div class="section-tag reveal">La formation</div>
+    <h2 class="reveal">Ce que tu vas apprendre,<br>concrètement.</h2>
+    <p class="lead reveal">Pas de théorie inutile. Du visuel, du pratique, du résultat.</p>
+    <div class="modules-list">
+      <div class="module reveal">
+        <div class="module-num">01</div>
+        <div>
+          <h4>Création de fruits anthropomorphes</h4>
+          <p>Tu génères des personnages fruits vivants, expressifs et uniques avec l'IA. Même si tu n'as jamais touché à un outil IA de ta vie.</p>
+        </div>
+      </div>
+      <div class="module reveal">
+        <div class="module-num">02</div>
+        <div>
+          <h4>Animation d'images IA</h4>
+          <p>Tu donnes vie à tes créations. Tu les fais parler, bouger, réagir. C'est là que la magie opère — et que les gens s'arrêtent de scroller.</p>
+        </div>
+      </div>
+      <div class="module reveal">
+        <div class="module-num">03</div>
+        <div>
+          <h4>Création de vidéos complètes</h4>
+          <p>Tu assembles tout pour produire des vidéos propres, virales, prêtes à publier — ou à vendre à des clients.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BONUS -->
+<section class="bonus-section">
+  <div class="container">
+    <div class="section-tag reveal">Inclus dans la formation</div>
+    <h2 class="reveal">Les bonus qui font<br>toute la différence.</h2>
+    <p class="lead reveal">Tu ne seras jamais seul dans ce processus.</p>
+    <div class="bonus-grid">
+      <div class="bonus-card reveal">
+        <div class="bonus-icon">💬</div>
+        <div>
+          <h5>Groupe d'accompagnement</h5>
+          <p>Tu poses tes questions. On te répond. Tu n'es jamais bloqué seul.</p>
+        </div>
+      </div>
+      <div class="bonus-card reveal">
+        <div class="bonus-icon">🎬</div>
+        <div>
+          <h5>Création de vidéos d'histoires animées</h5>
+          <p>Va plus loin que les autres créateurs avec des histoires complètes.</p>
+        </div>
+      </div>
+      <div class="bonus-card reveal">
+        <div class="bonus-icon">🛠️</div>
+        <div>
+          <h5>Accès aux outils — illimité</h5>
+          <p>Tous les outils dont tu as besoin, sans frais supplémentaires.</p>
+        </div>
+      </div>
+      <div class="bonus-card reveal">
+        <div class="bonus-icon">📞</div>
+        <div>
+          <h5>Calls d'accompagnement</h5>
+          <p>Des sessions en direct pour avancer plus vite et sans blocage.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO VIDEOS -->
+<section class="videos-section">
+  <div class="container">
+    <div class="section-tag reveal">Ce que tu vas créer</div>
+    <h2 class="reveal">Regarde ce que<br>la formation produit.</h2>
+    <p class="lead reveal">Des vidéos réelles, créées avec les mêmes outils que tu vas apprendre.</p>
+    <div class="video-grid reveal">
+      <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/FqgZvqOZ-os" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/C_MSrrP-V5Y" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/VcVIa5in7xQ" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/YkrnB8feq0k" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="proof-section">
+  <div class="container">
+    <div class="section-tag reveal">Ils l'ont déjà fait</div>
+    <h2 class="reveal">Ce que disent ceux<br>qui ont essayé.</h2>
+    <p class="lead reveal">Des résultats réels, de vraies personnes.</p>
+
+    <div class="proof-grid">
+      <div class="proof-msg reveal">
+        <p>Mon frère, ta formation est une pépite. Les explications sont claires et concises. Rien à voir avec ce que certains formateurs proposent. Si les gens connaissaient la valeur de ta formation, c'est sûr qu'ils ne voudraient jamais passer à côté de ça.</p>
+        <div class="proof-author">— Élève de la formation</div>
+      </div>
+      <div class="proof-msg reveal">
+        <p>Bonsoir formateur. J'ai essayé de faire quelque chose. Veuillez apprécier. C'est l'image que j'ai pu générer.</p>
+        <div class="proof-author">— Élève débutant, premier essai</div>
+      </div>
+    </div>
+
+    <div class="proof-videos-label reveal">Résultats des élèves</div>
+    <div class="proof-video-grid reveal">
+      <div class="proof-video-wrap">
+        <iframe src="https://www.youtube.com/embed/4HyTNx3uGK8" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="proof-video-wrap">
+        <iframe src="https://www.youtube.com/embed/G9cS_rYlRFs" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="proof-video-wrap">
+        <iframe src="https://www.youtube.com/embed/TA1Y8Svi3DY" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHO -->
+<section style="background:var(--bg2);">
+  <div class="container">
+    <div class="section-tag reveal">C'est pour toi si…</div>
+    <h2 class="reveal">Tu te reconnais<br>dans l'un de ces profils.</h2>
+    <div class="forwho-list">
+      <div class="forwho-item reveal"><div class="forwho-dot"></div> Tu es étudiant et tu veux une compétence qui rapporte rapidement.</div>
+      <div class="forwho-item reveal"><div class="forwho-dot"></div> Tu vends en ligne et tu veux créer tes propres pubs sans payer un prestataire.</div>
+      <div class="forwho-item reveal"><div class="forwho-dot"></div> Tu es curieux de l'IA et tu veux enfin passer de spectateur à créateur.</div>
+      <div class="forwho-item reveal"><div class="forwho-dot"></div> Tu veux proposer ce service autour de toi et en faire une source de revenus.</div>
+      <div class="forwho-item reveal"><div class="forwho-dot"></div> Tu n'as qu'un téléphone — Android ou iPhone — c'est largement suffisant.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section">
+  <div class="container">
+    <div class="section-tag reveal">Le formateur</div>
+    <h2 class="reveal">Qui est derrière<br>cette formation ?</h2>
+    <div class="about-card reveal">
+      <h3>Un créateur. Pas un théoricien.</h3>
+      <p>Je crée des vidéos animées avec l'IA pour des marques et des créateurs de contenu en Afrique francophone. Fruits anthropomorphes, avatars IA, histoires animées — c'est mon quotidien. J'ai développé cette formation pour que n'importe qui, même sans expérience et même sans ordinateur, puisse maîtriser cette compétence et en faire une vraie source de revenus. Ce que j'enseigne ici, c'est exactement ce que j'utilise chaque jour.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section">
+  <div class="container">
+    <div class="section-tag reveal" style="text-align:center;">L'offre</div>
+    <h2 class="reveal" style="text-align:center;color:#F0EDE8;margin-bottom:40px;">Ton investissement.</h2>
+    <div class="price-card reveal">
+      <div class="price-badge">Offre de lancement</div>
+      <div class="old-price">Prix normal : 15 000 FCFA</div>
+      <div class="new-price">4 000 <sub>FCFA</sub></div>
+      <p class="price-note"><strong>✓ Paiement unique.</strong> Aucun frais caché. Aucun abonnement.</p>
+      <a href="https://jclkbkcz.mychariow.shop/prd_nvc7ni/checkout" class="cta-btn">Je rejoins la formation maintenant →</a>
+      <p class="cta-sub">Accès immédiat · Téléphone & ordinateur · Android · iPhone · PC</p>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<div class="guarantee">
+  <div class="container">
+    <div class="guarantee-box reveal">
+      <div class="guarantee-icon">🛡️</div>
+      <div>
+        <h4>Zéro arnaque. Zéro surprise.</h4>
+        <p>Tu paies 4 000 FCFA une seule fois. Ce que tu vois sur cette page, c'est exactement ce que tu reçois. Pas de frais cachés. Pas d'abonnement. Pas de module premium vendu après. Tu entres, tu apprends, tu crées.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="container">
+    <div class="section-tag" style="display:block;text-align:center;margin-bottom:16px;">La décision</div>
+    <h2>Soit tu continues à<br>regarder. Soit tu crées.</h2>
+    <p>Ces vidéos que tu scrolles chaque jour ?<br>Tu peux les faire. Et même les vendre.</p>
+    <a href="https://jclkbkcz.mychariow.shop/prd_nvc7ni/checkout" class="cta-inline">Je commence maintenant — 4 000 FCFA →</a>
+  </div>
+</section>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 40);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
